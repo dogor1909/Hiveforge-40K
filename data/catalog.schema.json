@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HiveForge40K catalog import",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "edition",
+    "faction",
+    "units"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "edition": {
+      "const": "11th"
+    },
+    "faction": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "validFrom": {
+          "type": "string"
+        }
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "points",
+          "status",
+          "isLegend"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "points": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "pending",
+              "retired"
+            ]
+          },
+          "isLegend": {
+            "type": "boolean"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "roleTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "profiles": {
+            "type": "array"
+          },
+          "weapons": {
+            "type": "array"
+          },
+          "abilities": {
+            "type": "array"
+          },
+          "options": {
+            "type": "array"
+          },
+          "restrictions": {
+            "type": "array"
+          },
+          "sourceRefs": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

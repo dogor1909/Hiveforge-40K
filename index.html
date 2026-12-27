@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111713">
+<meta name="description" content="HiveForge 40K — création, validation et pilotage tactique d'armées Warhammer 40,000.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<title>HiveForge 40K</title>
+<style>
+:root{--bg:#0d120f;--panel:#151e19;--panel2:#1b2821;--line:#2c3b32;--text:#eef4ef;--muted:#9eafa3;--green:#a6d66b;--green2:#6f9c45;--red:#e18b7e;--amber:#e5bd70;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#263d2b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#0d120feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:12px max(16px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.04em}.sigil{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#b6e77b,#547a38);display:grid;place-items:center;color:#142015;font-weight:950}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:650}
+.header-actions{display:flex;gap:8px;align-items:center}.status{font-size:11px;color:var(--green);border:1px solid #49633b;border-radius:99px;padding:5px 9px}
+main{max-width:1200px;margin:auto;padding:24px 16px 90px}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:10px 0 22px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(28px,5vw,46px);line-height:1.04;margin:7px 0 10px;letter-spacing:-.04em}.sub{color:var(--muted);max-width:680px;margin:0}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;margin-bottom:12px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 14px}.tab.active{background:#263a29;border-color:#587844;color:#e5f5d6}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(180deg,#18221c,#131b16);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}
+.card h2,.card h3{margin:0 0 12px}.card h2{font-size:18px}.card h3{font-size:14px;color:#dce9df}.muted{color:var(--muted)}.tiny{font-size:12px}.kpi{font-size:32px;font-weight:850;letter-spacing:-.04em}.kpi-label{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #4b6240;background:#31492d;color:#f1f8eb;padding:9px 13px;border-radius:10px;font-weight:700}.btn.secondary{background:#202d25;border-color:var(--line);color:var(--text)}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}.btn.danger{background:#442824;border-color:#78443d}
+input,select,textarea{background:#0e1511;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-width:0}label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11px;color:var(--muted)}.pill.green{border-color:#506d3d;color:#c5e99b}.pill.amber{border-color:#79623c;color:#f0d39a}.pill.red{border-color:#75453e;color:#f1a69a}
+.empty{border:1px dashed #425448;border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
+.unit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #26342b}.unit:last-child{border:0}.unit strong{display:block}.unit small{color:var(--muted)}
+.notice{border-left:3px solid var(--amber);background:#292419;padding:11px 13px;border-radius:0 10px 10px 0;color:#e8d7b6;font-size:13px}
+.good{border-left-color:var(--green);background:#1b2a1b;color:#d5e9c5}
+.hidden{display:none!important}.bar{height:8px;border-radius:99px;background:#28352d;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#6b9844,#b7df78);width:0}
+footer{color:var(--muted);font-size:11px;text-align:center;margin-top:30px}
+@media(max-width:760px){.hero{display:block}.hero .actions{margin-top:14px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.fields{grid-template-columns:1fr}header{padding:10px 14px}.status{display:none}main{padding:18px 12px 80px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="sigil">H</div><div>HIVEFORGE <small>WARHAMMER 40,000 • TACTICAL ENGINE</small></div></div>
+ <div class="header-actions"><span class="status">PROTO • DONNÉES À VALIDER</span><button class="btn secondary" id="installBtn" hidden>Installer</button></div>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="eyebrow">The Hive Mind is evolving</div><h1>Forge ton armée.<br><span style="color:var(--green)">Domine la table.</span></h1><p class="sub">Création de listes, validation compétitive et assistant tactique — une base multi-factions, testée d'abord avec les Tyranides.</p></div>
+  <div class="actions"><button class="btn" id="newListBtn">＋ Nouvelle liste</button><button class="btn secondary" id="importBtn">Importer JSON</button></div>
+ </section>
+ <nav id="tabs">
+  <button class="tab active" data-tab="builder">Constructeur</button><button class="tab" data-tab="catalog">Catalogue</button><button class="tab" data-tab="tactics">Plan de bataille</button><button class="tab" data-tab="library">Mes listes</button><button class="tab" data-tab="data">Données & règles</button>
+ </nav>
+ <section id="view-builder" class="view">
+  <div class="grid">
+   <div class="card span-8">
+    <div class="row"><div><div class="eyebrow">Army builder</div><h2 id="listTitle">Nouvelle force Tyranide</h2></div><span class="pill amber" id="validity">En attente du catalogue officiel</span></div>
+    <div class="fields">
+     <label>Nom de la liste<input id="armyName" value="Essaim Alpha" maxlength="60"></label>
+     <label>Faction<select id="faction"><option value="tyranids">Tyranides</option></select></label>
+     <label>Format<select id="format"><option value="2000">Strike Force — 2 000 pts</option><option value="1000">Incursion — 1 000 pts</option><option value="1500">1 500 pts</option><option value="custom">Personnalisé</option></select></label>
+     <label>Détachement<select id="detachment"><option value="">À choisir après chargement des règles</option></select></label>
+     <label>Style de jeu<select id="style"><option>Équilibré</option><option>Aggression / pression</option><option>Contrôle de table</option><option>Essaim / saturation</option><option>Monstres / résistance</option><option>Mobilité / projection</option><option>Tir / anti-char</option><option>Réaction / contre-attaque</option></select></label>
+     <label>Environnement<select id="environment"><option value="tournament">Tournoi — règles officielles</option><option value="casual">Partie amicale</option><option value="custom">Test personnalisé</option></select></label>
+    </div>
+    <hr>
+    <div class="row"><h3>Composition</h3><span class="pill" id="unitCount">0 unités</span></div>
+    <div id="armyUnits" class="empty">Le catalogue officiel Tyranides est en cours de structuration.<br>Les unités ne seront activées qu'après vérification de leurs profils, coûts et statut compétitif.</div>
+    <div class="actions" style="margin-top:14px"><button class="btn secondary" id="addCustomBtn">＋ Ajouter une entrée de test</button><button class="btn ghost" id="exportBtn">Exporter la liste</button></div>
+   </div>
+   <div class="card span-4 stack">
+    <div><div class="eyebrow">Battle roster</div><h2>Résumé de la liste</h2></div>
+    <div class="row"><span class="muted">Total</span><strong class="kpi" id="totalPoints">0</strong></div><div class="bar"><i id="pointsBar"></i></div><div class="row tiny"><span id="pointsUsed">0 pts utilisés</span><span id="pointsMax">/ 2 000 pts</span></div>
+    <hr><div class="row"><span class="muted">Unités</span><strong id="summaryUnits">0</strong></div><div class="row"><span class="muted">Entrées Legends</span><strong>0 <span class="pill green">Bloquées</span></strong></div><div class="row"><span class="muted">Validation tournoi</span><strong class="pill amber">Non vérifiée</strong></div>
+    <div class="notice">Aucune liste ne sera déclarée légale tant que les coûts, restrictions, options et règles de construction n'auront pas été contrôlés contre les sources officielles en vigueur.</div>
+    <button class="btn" id="saveListBtn">Enregistrer la liste</button>
+   </div>
+   <div class="card span-12"><h3>Contrôle de cohérence</h3><div class="grid"><div class="span-4"><div class="kpi">—</div><div class="kpi-label">Anti-char</div></div><div class="span-4"><div class="kpi">—</div><div class="kpi-label">Contrôle d'objectifs</div></div><div class="span-4"><div class="kpi">—</div><div class="kpi-label">Mobilité / projection</div></div></div><p class="muted tiny">Ces indicateurs seront calculés à partir des profils et capacités validés, et non de simples suppositions sur le nom des unités.</p></div>
+  </div>
+ </section>
+ <section id="view-catalog" class="view hidden">
+  <div class="grid"><div class="card span-8"><div class="eyebrow">Encyclopédie</div><h2>Catalogue des unités</h2><p class="muted">Le catalogue affichera les fiches techniques, armes, options, mots-clés, capacités, rôles, coûts et synergies. Les entrées Legends seront filtrées à la source et bloquées à l'import.</p><div class="fields"><label>Rechercher<input id="catalogSearch" placeholder="Nom d'unité, arme, mot-clé…"></label><label>Statut<select id="catalogFilter"><option value="all">Toutes les entrées</option><option value="verified">Validées tournoi</option><option value="pending">En attente de validation</option></select></label></div><div id="catalogList" class="empty" style="margin-top:12px">Aucune fiche officielle n'a encore été importée.</div></div><div class="card span-4"><h3>Pipeline de validation</h3><ol class="muted tiny"><li>Importer le Faction Pack Tyranides.</li><li>Extraire les fiches et les règles.</li><li>Rapprocher chaque unité du Munitorum Field Manual.</li><li>Appliquer les FAQ / errata.</li><li>Vérifier le statut Legends et tournoi.</li><li>Publier un lot versionné.</li></ol><span class="pill amber">Aucune donnée inventée</span></div></div>
+ </section>
+ <section id="view-tactics" class="view hidden">
+  <div class="grid"><div class="card span-7"><div class="eyebrow">Tactical command</div><h2>Plan de bataille</h2><p class="muted">Le moteur de planification prendra en compte le détachement, la liste réelle, la mission, le déploiement, le terrain, l'adversaire et les objectifs tirés.</p><div class="fields"><label>Mission primaire<input placeholder="À renseigner" id="mission"></label><label>Déploiement<input placeholder="À renseigner" id="deployment"></label><label>Adversaire<input placeholder="Faction / armée" id="opponent"></label><label>Plan de jeu<select id="tacticStyle"><option>Équilibré</option><option>Pression précoce</option><option>Contrôle du centre</option><option>Déni de score</option><option> Jeu de second rideau</option></select></label></div><div class="actions" style="margin-top:12px"><button class="btn" id="generatePlan">Préparer le plan</button></div><div id="planOutput" class="notice" style="margin-top:14px">Le plan détaillé sera généré lorsque les données d'armée et le paquet de missions seront intégrés. Pas de conseils tactiques présentés comme spécifiques sans ces données.</div></div><div class="card span-5"><h3>Suivi de partie</h3><div class="fields"><label>Round<input id="round" type="number" min="1" max="5" value="1"></label><label>Score actuel<input id="score" type="number" min="0" value="0"></label></div><hr><div class="row"><span class="muted">Objectifs accomplis</span><strong id="objDone">0</strong></div><button class="btn secondary" id="addObjective">＋ Objectif accompli</button><div class="row" style="margin-top:12px"><span class="muted">Notes de partie</span></div><textarea id="gameNotes" rows="5" placeholder="Décisions, menaces, erreurs, opportunités…"></textarea></div></div>
+ </section>
+ <section id="view-library" class="view hidden"><div class="card"><div class="eyebrow">Armory</div><h2>Mes listes sauvegardées</h2><div id="savedLists" class="empty">Aucune liste sauvegardée pour le moment.</div></div></section>
+ <section id="view-data" class="view hidden"><div class="grid"><div class="card span-7"><div class="eyebrow">Data governance</div><h2>Sources & versions</h2><div class="unit"><div><strong>Warhammer Community — Faction Pack Tyranides v1.4</strong><small>Legal for matched play from 9 December 2026</small></div><span class="pill green">Source officielle</span></div><div class="unit"><div><strong>Munitorum Field Manual</strong><small>Coûts, effectifs, restrictions de sélection</small></div><span class="pill green">Source officielle</span></div><div class="unit"><div><strong>Event Companion v1.4</strong><small>Cadre d'événements et missions</small></div><span class="pill green">Source officielle</span></div><div class="unit"><div><strong>BSData / NewRecruit</strong><small>Structure et import technique, contrôle obligatoire</small></div><span class="pill amber">Communautaire</span></div><hr><div class="notice good">La version de règles est enregistrée avec chaque liste. Une mise à jour ne modifiera pas rétroactivement les anciennes listes sans confirmation.</div></div><div class="card span-5"><h3>Importer un catalogue JSON</h3><p class="muted tiny">Format provisoire HiveForge. Les unités Legends ou non validées ne seront jamais ajoutées au constructeur compétitif.</p><input type="file" id="catalogFile" accept=".json,application/json"><div class="actions" style="margin-top:10px"><button class="btn" id="loadCatalogBtn">Importer le catalogue</button><button class="btn secondary" id="downloadTemplate">Télécharger le modèle</button></div><hr><h3>État local</h3><p class="muted tiny" id="storageStatus">Sauvegarde locale activée sur cet appareil.</p><button class="btn ghost" id="resetBtn">Réinitialiser les données locales</button></div></div></section>
+ <footer>HiveForge 40K • Prototype local v0.1 • Fan project non affilié à Games Workshop</footer>
+</main>
+<input type="file" id="listFile" accept=".json,application/json" hidden>
+<script src="./app.js"></script>
+</body></html>
